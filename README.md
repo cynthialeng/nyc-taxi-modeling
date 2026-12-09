@@ -4,8 +4,8 @@ A DS 7200 final project that compares linear regression, random forest, and grad
 
 ## Contents
 
-- [Model training notebook](outputs/01_model_training.ipynb) fits and compares the three pipelines.
-- [Results analysis notebook](outputs/02_results_analysis.ipynb) scores the selected pipeline and plots validation MAE, grouped test errors, and hyperparameter sensitivity.
+- [Model training notebook](outputs/04_model_training.ipynb) fits and compares the three pipelines.
+- [Results analysis notebook](outputs/05_results_analysis.ipynb) scores the selected pipeline and plots validation MAE, grouped test errors, and hyperparameter sensitivity.
 - [Batch scripts](work/) run the same workflow with Slurm.
 
 ## Reproduce the experiment
@@ -20,5 +20,3 @@ The Slurm launcher uses the cluster's PySpark module. Adjust the module and reso
 train_job=$(sbatch --parsable --job-name=taxi-train --array=0-2 work/run.sbatch)
 sbatch --job-name=taxi-test --dependency="afterok:${train_job%%;*}" --kill-on-invalid-dep=yes work/run.sbatch test
 ```
-
-The course handoff contains the report, metrics, plots, and fitted models. The GitHub repository contains the source code and these reproduction instructions.
