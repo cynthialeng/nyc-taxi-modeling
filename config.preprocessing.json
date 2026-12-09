@@ -1,0 +1,20 @@
+{
+  "input_paths": ["data/raw/yellow_tripdata_*.csv"],
+  "output_dir": "outputs/full_run_01",
+  "sample_fraction": 1.0,
+  "seed": 7200,
+  "cpus": 16,
+  "driver_memory": "40g",
+  "shuffle_partitions": 128,
+  "output_partitions": 64,
+  "expected_months": ["2015-01", "2016-01", "2016-02", "2016-03"],
+  "require_all_months": true,
+  "min_duration_min": 1.0,
+  "max_duration_min": 180.0,
+  "longitude_bounds": [-74.3, -73.65],
+  "latitude_bounds": [40.45, 40.95],
+  "passenger_bounds": [1, 6],
+  "write_mode": "errorifexists",
+  "plot_sample_fraction": 0.002,
+  "plot_max_rows": 20000
+}
